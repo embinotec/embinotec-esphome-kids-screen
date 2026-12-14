@@ -197,7 +197,7 @@ update:
   - platform: http_request
     id: firmware_update
     name: "Firmware"
-    source: https://embinotec.github.io/embinotec-esphome-watertank/firmware/manifest.json
+    source: https://embinotec.github.io/embinotec-esphome-watertank/firmware/manifest.jsong
 
 ## ------ WEB SERIAL --------
 ## Improve serial is a standard to connect by webserial and cable
