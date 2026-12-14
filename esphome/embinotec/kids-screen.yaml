@@ -38,6 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia"
+  firmware_version: "v0.1.0"
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -46,6 +47,9 @@ esphome:
   comment: "3.97 E-ink display zum Anzeigen des Kalenders."
   min_version: 2026.8.0
   name_add_mac_suffix: false
+  project:
+    name: "Kids-Screen"
+    version: ${firmware_version}
   
   on_boot:
     - priority: 600
@@ -175,8 +179,25 @@ api:
   encryption:
     key: !secret encryption_key
 
+## ------------ Allow Over-The-Air updates -------
 ota:
   - platform: esphome
+#    password: !secret ota_password    ##  password needs a lot of RAM space.
+  - platform: http_request
+
+http_request:
+  buffer_size_rx: 512 ## default is 512
+  buffer_size_tx: 512
+  #ca_certificate_path: /config/esphome/certificates/ca.pem
+
+## ------ FIRMWARE UPDATE ------
+## Shows "update available" in Home Assistant. Compares the version in the manifest
+## with esphome.project.version (firmware_version). Needs ota: http_request (see above).
+update:
+  - platform: http_request
+    id: firmware_update
+    name: "Firmware"
+    source: https://embinotec.github.io/embinotec-esphome-watertank/firmware/manifest.json
 
 ## ------ WEB SERIAL --------
 ## Improve serial is a standard to connect by webserial and cable
