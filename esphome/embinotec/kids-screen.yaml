@@ -48,7 +48,7 @@ esphome:
   min_version: 2026.8.0
   name_add_mac_suffix: false
   project:
-    name: "Kids-Screen"
+    name: embinotec.kids-screen
     version: ${firmware_version}
   
   on_boot:
@@ -101,7 +101,10 @@ psram:
 #  - source: github://stefanthoss/esphome-axp2101
 #    components: [ axp2101 ]
 external_components:
-  - source: github://m5stack/esphome-yaml/components
+  - source: 
+      type: git
+      url: https://github.com/m5stack/esphome-yaml
+      ref: main
     components: [axp2101 ]
   ## -- SD Card Component --
   - source: 
@@ -176,8 +179,11 @@ captive_portal:
 mdns:
   disabled: false # Set to true to disable mDNS
 
+## ------ HOME ASSISTANT API ------
+## To generate a new based64 32 byte code, go to https://generate-random.org/base64-string.
+## Set byte-count to 32 and hit GENERATE. Copy it to your key in quotes.
 api:
-  encryption:
+  encryption: 
     key: !secret encryption_key
 
 ## ------------ Allow Over-The-Air updates -------
@@ -202,7 +208,8 @@ update:
 
 ## ------ WEB SERIAL --------
 ## Improve serial is a standard to connect by webserial and cable
-#improv_serial:
+## Needs logger baudrate not 0
+improv_serial:
 
 ## SUB:------ ESP32 Improve ------
 ## solid: The improv service is active and waiting to be authorized.
@@ -210,8 +217,9 @@ update:
 ## blinking 3 times per second with a break in between: The identify command has been used by the client.
 ## blinking 5 times per second: Credentials are being verified and saved to the device.
 ## off: The improv service is not running.
-#esp32_improv:
-#  authorizer: user_button
+## 2027.4.0 esp32_improv -> improv_ble
+improv_ble:
+  authorizer: user_button
 
 ## ------- POWER MANGEMENT -------
 ## ESP32 should be powered by three times 2800mAh rechargable AA batteries.
@@ -390,6 +398,7 @@ font:
       - "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
       - "abcdefghijklmnopqrstuvwxyz"
       - "ÄÖÜäöüß"
+      - "°"
       #- "√"
   
   - file: "gfonts://Roboto"
@@ -577,6 +586,7 @@ sensor:
 #    name: "QMI8658 Roll"
 
 #  - platform: shtcx
+#    id: temp_humi
 #    temperature:
 #      name: "Temperature"
 #    humidity:
