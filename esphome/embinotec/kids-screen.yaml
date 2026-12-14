@@ -159,6 +159,7 @@ wifi:
   ap:
     ssid: "Kuehlschrank Fallback Hotspot"
     password: "embinotec"
+    ap_timeout: 10s
 
 ## ------ WEB SERVER SETTINGS -------
 ## If webserver is activeted your weatherstation will be reachable in your browsers address bar http://<use_address>
