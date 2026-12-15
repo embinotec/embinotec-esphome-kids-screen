@@ -38,7 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.5"
+  firmware_version: "v0.2.6"
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -594,12 +594,12 @@ sensor:
 #    type: roll
 #    name: "QMI8658 Roll"
 
-#  - platform: shtcx
-#    id: temp_humi
-#    temperature:
-#      name: "Temperature"
-#    humidity:
-#      name: "Humidity"
+  - platform: shtcx
+    id: temp_humi
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"
 
   ## SUB: ----- WIFI SIGNAL STRENGTH ------
   - platform: wifi_signal
