@@ -22,4 +22,7 @@ This project is an eink project to display calender and school lessons on an eIn
 - Copy the {project}\HomeAssistant\template_*.yaml into templates folder
 - Do a full restart your HomeAssistant instance.
 
-- ATTENTION: Make sure that esphome device is able to be able to change the list. 
+- ATTENTION: Make sure that esphome device is connected in HomeAssistant.
+  ```
+    Einstellungen -> Geräte -> ESPHome
+  ```

@@ -14,15 +14,11 @@
         end_date_time: "{{ today_at('00:00') + timedelta(days=2) }}"
       response_variable: cal
   sensor:
-  - sensor:
-    - name: "Eink test"
-      unique_id: eink_test
-      state: "oik"
     - name: "Eink Kalender"
       unique_id: eink_kalender
       state: "{{ now().isoformat() }}"
       attributes:
-        heute: >-
+        heute: >
           {%- set ns = namespace(l=[]) -%}
           {%- for e in cal['calendar.amelia'].events
              if as_datetime(e.start).date() == now().date() -%}
@@ -30,7 +26,7 @@
             {%- set ns.l = ns.l + [t ~ '  ' ~ e.summary] -%}
           {%- endfor -%}
           {{ ns.l[:6] | join('\n') if ns.l else 'Keine Termine' }}
-        morgen: >-
+        morgen: >
           {%- set ns = namespace(l=[]) -%}
           {%- for e in cal['calendar.amelia'].events
              if as_datetime(e.start).date() == (now() + timedelta(days=1)).date() -%}
@@ -38,4 +34,7 @@
             {%- set ns.l = ns.l + [t ~ '  ' ~ e.summary] -%}
           {%- endfor -%}
           {{ ns.l[:6] | join('\n') if ns.l else 'Keine Termine' }}
-
+- sensor:
+    - name: "Eink test"
+      unique_id: eink_test
+      state: "oik"
