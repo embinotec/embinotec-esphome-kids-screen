@@ -8,6 +8,13 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.2.6](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-15
+
+### Added
+
+- &#x20;Temperature and humidity SHTX sensor activated. ([#10b1ddb](https://github.com/embinotec/embinotec-esphome-tododisplay/issues/10b1ddb))
+
+
 ## [0.2.5](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-15
 
 ### Added
