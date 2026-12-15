@@ -38,14 +38,14 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.1"
+  firmware_version: "v0.2.3"
 
 ## ------ ESPHome HEADER -------
 esphome:
   name: kids-screen
   friendly_name: Kids-screen
   comment: "3.97 E-ink display zum Anzeigen des Kalenders."
-  min_version: 2026.8.0
+  min_version: 2026.11.0
   name_add_mac_suffix: false
   project:
     name: embinotec.kidsscreen
