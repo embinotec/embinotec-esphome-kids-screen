@@ -38,7 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.6"
+  firmware_version: "v0.2.7"
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -545,13 +545,17 @@ binary_sensor:
         - script.execute: refresh_display
  
 
-      ## ESD_CHG
+   ## ESD_CHG
   - platform: gpio
     id: esp_chg
     name: "Charge in progress"
     pin:
       number: GPIO2
-      inverted: true
+      inverted: false
+      mode:
+        input: true
+        pullup: false
+      
 
   - platform: status
     name: "Wifi status"
@@ -580,6 +584,14 @@ sensor:
     battery_level:
       id: battery_level
       name: "Battery Level"
+      on_value_range:
+      - below: 15.0
+        then:
+          - homeassistant.service:
+              service: persistent_notification.create
+              data:
+                title: "Low Battery"
+                message: "Sensor battery is below 15%."
     battery_charging:
       id: battery_charging
       name: "Battery Charging"
