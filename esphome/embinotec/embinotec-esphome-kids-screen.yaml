@@ -476,7 +476,7 @@ binary_sensor:
       inverted: true
     filters:
       - delayed_on: 20ms
-      
+
   ## Jog -up
   - platform: template #gpio
     id: up
@@ -709,18 +709,60 @@ display:
       - id: seite_stundenplan
         lambda: |-
           auto BLACK = Color(0, 0, 0);
+          auto WHITE = Color(255, 255, 255);
+
+          // --- Einstellungen ---
+          const bool invert_column = false;      // true: ganze Spalte des heutigen Tages invertiert
+          const bool monday_on_weekend = false;  // true: am Wochenende den Montag hervorheben
+
           draw_header(it, id(font_title), id(font_icons), id(font_desc), "${display_title}",
                       id(wifi_comp).is_connected(), id(wifi_signal_sensor).state,
                       -1,
                       id(battery_voltage).state, id(battery_level).state,
                       id(battery_charging).state);
 
+          // --- Heutiger Wochentag: 0 = Mo ... 4 = Fr, -1 = keiner ---
+          auto now = id(ha_time).now();
+          if (!now.is_valid()) now = id(pcf85063_time).now();
+          int today = -1;
+          if (now.is_valid()) {
+            int dow = now.day_of_week;           // 1 = So, 2 = Mo ... 7 = Sa
+            if (dow >= 2 && dow <= 6) today = dow - 2;
+            else if (monday_on_weekend) today = 0;
+          }
+
           std::string s = id(stundenplan).state;
           const char *days[5] = {"Mo", "Di", "Mi", "Do", "Fr"};
           const int x0 = 15, tw = 90, cw = 136, y0 = 46, hh = 36, rh = 42;
+
+          // Zeilen zählen (für die Höhe der Hervorhebung)
+          int rows = 0;
+          for (size_t q = 0; q < s.size() && rows < 8; ) {
+            size_t nl = s.find('\n', q);
+            if (nl == std::string::npos) nl = s.size();
+            rows++;
+            q = nl + 1;
+          }
+          const int table_bottom = y0 + hh + rows * rh - 4;
+          const int cx_today = (today >= 0) ? x0 + tw + today * cw : 0;
+
+          // --- Hervorhebung des heutigen Tages (vor dem Text zeichnen) ---
+          if (today >= 0) {
+            it.filled_rectangle(cx_today + 1, y0 - 2, cw - 2, hh - 4, BLACK);    // Kopffeld invertiert
+            if (invert_column && rows > 0)
+              it.filled_rectangle(cx_today + 1, y0 + hh - 3, cw - 2, rows * rh - 1, BLACK);
+            it.rectangle(cx_today, y0 - 2, cw, table_bottom - y0 + 2, BLACK);    // doppelter Rahmen
+            it.rectangle(cx_today + 1, y0 - 1, cw - 2, table_bottom - y0, BLACK);
+          }
+
+          // --- Tageskürzel ---
           for (int c = 0; c < 5; c++)
-            it.printf(x0 + tw + c * cw + cw / 2, y0, id(font_item), BLACK, "%s", days[c]);
+            it.printf(x0 + tw + c * cw + cw / 2, y0, id(font_item),
+                      (c == today) ? WHITE : BLACK,
+                      TextAlign::TOP_CENTER, "%s", days[c]);
           it.line(x0, y0 + hh - 4, 785, y0 + hh - 4, BLACK);
+
+          // --- Stunden ---
           int r = 0;
           size_t pos = 0;
           while (pos < s.size() && r < 8) {
@@ -737,11 +779,14 @@ display:
               std::string cell = row.substr(p, bar - p);
               if (cell.size() > 14) cell = cell.substr(0, 14);
               int x = (c < 0) ? x0 : x0 + tw + c * cw + 4;
-              it.printf(x, y, id(font_desc), BLACK, "%s", cell.c_str());
+              auto ink = (today >= 0 && c == today && invert_column) ? WHITE : BLACK;
+              it.printf(x, y, id(font_desc), ink, "%s", cell.c_str());
               p = bar + 1;
               c++;
             }
             it.line(x0, y + rh - 4, 785, y + rh - 4, BLACK);
+            if (today >= 0 && invert_column)   // Trennlinie in der schwarzen Spalte weiß nachziehen
+              it.line(cx_today + 1, y + rh - 4, cx_today + cw - 2, y + rh - 4, WHITE);
             r++;
           }
 
