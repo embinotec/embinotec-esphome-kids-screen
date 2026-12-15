@@ -590,6 +590,14 @@ sensor:
     battery_level:
       id: battery_level
       name: "Battery Level"
+      on_value_range:
+      - below: 15.0
+        then:
+          - homeassistant.service:
+              service: persistent_notification.create
+              data:
+                title: "Low Battery"
+                message: "Sensor battery is below 15%."
     battery_charging:
       id: battery_charging
       name: "Battery Charging"
