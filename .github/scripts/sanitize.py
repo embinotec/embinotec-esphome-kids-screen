@@ -88,6 +88,7 @@ print(f"Haupt-YAML: {MAIN_YAML}")
 COPY_PATHS = [
     MAIN_DIR / "fonts",
     MAIN_DIR / "audio",
+    MAIN_DIR / "include",
     pathlib.Path("LICENSE"),
     #"THIRD_PARTY.md",
 ]
