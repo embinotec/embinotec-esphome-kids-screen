@@ -458,12 +458,19 @@ text_sensor:
     internal: true
 
 binary_sensor:
-  ## BOOT
+  ## BOOT/UserButton
   - platform: gpio
-    pin: GPIO0
     name: "User button"
     id: user_button
-    
+    pin:
+      number: GPIO0
+      mode:
+        input: true
+        pullup: false
+      inverted: true
+    filters:
+      - delayed_on: 20ms
+      
   ## Jog -up
   - platform: template #gpio
     id: up
