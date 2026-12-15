@@ -38,7 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.2"
+  firmware_version: "v0.2.3"
 
 ## ------ ESPHome HEADER -------
 esphome:
