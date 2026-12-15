@@ -26,3 +26,4 @@ This project is an eink project to display calender and school lessons on an eIn
   ```
     Einstellungen -> Geräte -> ESPHome
   ```
+  Use the followin encryption key `J0DOI2lEiIdBEfqZsHyJGJo89SXCUBeVVLK/Yt2Id8s=`
