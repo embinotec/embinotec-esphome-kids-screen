@@ -551,13 +551,17 @@ binary_sensor:
         - script.execute: refresh_display
  
 
-      ## ESD_CHG
+   ## ESD_CHG
   - platform: gpio
     id: esp_chg
     name: "Charge in progress"
     pin:
       number: GPIO2
-      inverted: true
+      inverted: false
+      mode:
+        input: true
+        pullup: false
+      
 
   - platform: status
     name: "Wifi status"
