@@ -97,7 +97,7 @@ jobs:
           cat > "$CONFIG_DIR/secrets.yaml" << 'EOF'
           wifi_ssid: "CI_SSID"
           wifi_password: "CI_PASSWORD"
-          encryption_key: "YW1zbWFsbGVzdHdpZmVhY3Jvc3N3ZWxsYWdlc2xpcGY="
+          encryption_key: "J0DOI2lEiIdBEfqZsHyJGJo89SXCUBeVVLK/Yt2Id8s="
           ota_password: "CI_OTA_PASSWORD"
           fallback_pw: "CI_FALLBACK_PW"
           EOF
