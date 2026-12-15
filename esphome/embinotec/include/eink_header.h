@@ -83,3 +83,38 @@ inline void draw_header(esphome::display::Display &it,
   if (show_percentage)
     it.printf(battery_icon_x - 4, 10, f_small, BLACK, TextAlign::TOP_RIGHT, "%.0f%%", level_percent);
 }
+// page_index: 0-basiert, page_count: Gesamtzahl der Seiten
+inline void draw_footer(esphome::display::Display &it,
+                        esphome::font::Font *f_text,
+                        const char *version,
+                        int page_index, int page_count,
+                        float temperature) {
+  using esphome::display::TextAlign;
+  const auto BLACK = esphome::Color(0, 0, 0);
+  const int w = it.get_width();
+  const int line_y = 444;
+  const int text_y = 453;
+
+  it.line(3, line_y, w, line_y, BLACK);
+
+  // links: Firmware-Version
+  it.printf(8, text_y, f_text, BLACK, "%s", version);
+
+  // Mitte: Seitenpunkte
+  const int radius = 6, spacing = 24, cy = 464;
+  for (int i = 0; i < page_count; i++) {
+    int cx = w / 2 + (int) ((i - (page_count - 1) / 2.0f) * spacing);
+    if (i == page_index) it.filled_circle(cx, cy, radius, BLACK);
+    else it.circle(cx, cy, radius, BLACK);
+  }
+
+  // rechts: Temperatur
+  char buf[16];
+  if (std::isnan(temperature)) {
+    snprintf(buf, sizeof(buf), "--,- °C");
+  } else {
+    snprintf(buf, sizeof(buf), "%.1f °C", temperature);
+    for (char *p = buf; *p; p++) if (*p == '.') *p = ',';
+  }
+  it.printf(w - 8, text_y, f_text, BLACK, TextAlign::TOP_RIGHT, "%s", buf);
+}
