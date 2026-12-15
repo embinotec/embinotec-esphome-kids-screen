@@ -38,7 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.1"
+  firmware_version: "v0.2.0"
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -341,7 +341,7 @@ media_player:
       speaker: media_resampling_speaker
     files:
       - id: test_sound
-        file: audio/test_tone.wav
+        file: audio/test_tone_ref-A4.wav
 
 ## ------- Microphone SETTINGS -------
 #microphone:
