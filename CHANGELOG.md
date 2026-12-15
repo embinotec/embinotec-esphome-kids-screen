@@ -4,9 +4,20 @@ All notable changes to this project/product will be documented in this file.
 
 ## unrelased/future work
 
-- 
+-
 
 <!-- towncrier release notes start -->
+
+## [0.2.1](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-15
+
+### Added
+
+- Title bar as include ([#1](https://github.com/embinotec/embinotec-esphome-tododisplay/issues/1))
+
+### Fixed
+
+- Stundenplan by json ([#3fd7419](https://github.com/embinotec/embinotec-esphome-tododisplay/issues/3fd7419))
+
 
 [0.1.0](https://github.com/embinotec/embinotec-esphome-kids-screen) - 2026-11-23
 
