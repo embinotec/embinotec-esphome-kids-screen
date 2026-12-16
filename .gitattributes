@@ -1,28 +1,22 @@
-## yaml-files
+# Normalize line endings
+* text=auto
+
+## Sprachen (nur nötig, wenn Linguist sie nicht von selbst richtig erkennt)
 *.yaml linguist-language=YAML
-*.yml linguist-language=YAML
-
-## markdown-files
-*.md linguist-language=Markdown
-
-## toml-files
-*.toml linguist-language=Toml
-
-## puml-files
+*.yml  linguist-language=YAML
+*.toml linguist-language=TOML
 *.puml linguist-language=PlantUML
 
-## font files
-*.ttf linguist-language=Font
+## Markdown wird von Linguist standardmäßig nicht in der Statistik gezählt.
+## Mit linguist-detectable wird es mitgezählt:
+*.md linguist-language=Markdown linguist-detectable
 
-## audio files
-*.wav linguist-language=Audio
-*.mp3 linguist-language=Audio
-
-## image files
-*.png linguist-language=Image
-*.jpg linguist-language=Image
-*.jpeg linguist-language=Image
-
-## CAD files
-*.stl linguist-language=CAD
-*.3mf linguist-language=CAD
+## Binärdateien (Schriften, Audio, Bilder, CAD)
+*.ttf  binary
+*.wav  binary
+*.mp3  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.stl  binary
+*.3mf  binary
