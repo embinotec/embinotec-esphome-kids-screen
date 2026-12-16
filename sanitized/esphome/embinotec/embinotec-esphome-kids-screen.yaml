@@ -39,6 +39,8 @@
 substitutions:
   display_title: "Amelia" ## Name of the kid
   firmware_version: "v0.2.7"
+  page_count: "2"          ## bei weiteren Seiten erhöhen
+
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -609,8 +611,10 @@ sensor:
   - platform: shtcx
     id: temp_humi
     temperature:
+      id: ambient_temperature
       name: "Temperature"
     humidity:
+      id: ambient_humidity
       name: "Humidity"
 
   ## SUB: ----- WIFI SIGNAL STRENGTH ------
@@ -694,13 +698,13 @@ display:
                       -1,
                       id(battery_voltage).state, id(battery_level).state,
                       id(battery_charging).state);
-
+          draw_footer(it, id(font_desc), "${firmware_version}", 0, ${page_count}, id(ambient_temperature).state);
           auto draw_block = [&](int x, const char *title, std::string txt) {
             it.printf(x, 46, id(font_title), BLACK, "%s", title);
             it.line(x, 90, x + 370, 90, BLACK);
             int y = 100;
             size_t pos = 0;
-            while (pos <= txt.size() && y < 460) {
+            while (pos <= txt.size() && y < 438) {
               size_t nl = txt.find('\n', pos);
               if (nl == std::string::npos) nl = txt.size();
               it.printf(x, y, id(font_item), BLACK, "%s", txt.substr(pos, nl - pos).c_str());
@@ -710,7 +714,7 @@ display:
           };
           draw_block(15, "Heute", id(cal_heute).state);
           draw_block(415, "Morgen", id(cal_morgen).state);
-          it.line(400, 46, 400, 470, BLACK);
+          it.line(400, 46, 400, 438, BLACK);
 
       - id: seite_stundenplan
         lambda: |-
@@ -726,7 +730,7 @@ display:
                       -1,
                       id(battery_voltage).state, id(battery_level).state,
                       id(battery_charging).state);
-
+          draw_footer(it, id(font_desc), "${firmware_version}", 1, ${page_count}, id(ambient_temperature).state);
           // --- Heutiger Wochentag: 0 = Mo ... 4 = Fr, -1 = keiner ---
           auto now = id(ha_time).now();
           if (!now.is_valid()) now = id(pcf85063_time).now();
