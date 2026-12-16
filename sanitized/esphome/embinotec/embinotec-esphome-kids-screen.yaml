@@ -456,7 +456,7 @@ text_sensor:
           args: ['x.c_str()']
   - platform: homeassistant
     id: stundenplan
-    entity_id: ${timetable_sensor}
+    entity_id: sensor.eink_stundenplan_kid1  ## ${timetable_sensor}
     attribute: tabelle
     internal: true
     on_value:
