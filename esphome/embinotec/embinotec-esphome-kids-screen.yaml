@@ -40,7 +40,19 @@ substitutions:
   display_title: "Amelia" ## Name of the kid
   firmware_version: "v0.2.8"
   page_count: "2"          ## bei weiteren Seiten erhöhen
+  calendar_sensor: sensor.eink_kalender
+  timetable_sensor: sensor.eink_stundenplan
 
+packages:
+  basis: !include embinotec-esphome-kids-screen.yaml
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret encryption_key_kind2
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -443,7 +455,7 @@ status_led:
 text_sensor:
   - platform: homeassistant
     id: cal_heute
-    entity_id: sensor.eink_kalender
+    entity_id: $calendar_sensor
     attribute: heute
     internal: true
     on_value:
@@ -452,7 +464,7 @@ text_sensor:
           args: ['x.c_str()']
   - platform: homeassistant
     id: cal_morgen
-    entity_id: sensor.eink_kalender
+    entity_id: $calendar_sensor
     attribute: morgen
     internal: true
     on_value:
@@ -461,7 +473,7 @@ text_sensor:
           args: ['x.c_str()']
   - platform: homeassistant
     id: stundenplan
-    entity_id: sensor.eink_stundenplan
+    entity_id: $timetable_sensor
     attribute: tabelle
     internal: true
 
@@ -595,7 +607,7 @@ sensor:
       on_value_range:
       - below: 15.0
         then:
-          - homeassistant.service:
+          - homeassistant.action:
               service: persistent_notification.create
               data:
                 title: "Low Battery"
