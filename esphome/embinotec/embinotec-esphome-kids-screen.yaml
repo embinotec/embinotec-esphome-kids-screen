@@ -38,7 +38,7 @@
 ## ------ SUBSTITUTIONS -------
 substitutions:
   display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.9"
+  firmware_version: "v0.2.11"
   page_count: "2"          ## bei weiteren Seiten erhöhen
   calendar_sensor: sensor.eink_kalender
   timetable_sensor: sensor.eink_stundenplan_kid1
