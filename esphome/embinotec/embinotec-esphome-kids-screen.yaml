@@ -702,7 +702,7 @@ display:
                       -1,
                       id(battery_voltage).state, id(battery_level).state,
                       id(battery_charging).state);
-          draw_footer(it, id(font_desc), "${firmware_version}", 0, ${page_count}, id(temp_sensor).state);
+          draw_footer(it, id(font_desc), "${firmware_version}", 0, ${page_count}, id(temp_humi).state);
           auto draw_block = [&](int x, const char *title, std::string txt) {
             it.printf(x, 46, id(font_title), BLACK, "%s", title);
             it.line(x, 90, x + 370, 90, BLACK);
@@ -734,7 +734,7 @@ display:
                       -1,
                       id(battery_voltage).state, id(battery_level).state,
                       id(battery_charging).state);
-          draw_footer(it, id(font_desc), "${firmware_version}", 1, ${page_count}, id(temp_sensor).state);
+          draw_footer(it, id(font_desc), "${firmware_version}", 1, ${page_count}, id(temp_humi).state);
           // --- Heutiger Wochentag: 0 = Mo ... 4 = Fr, -1 = keiner ---
           auto now = id(ha_time).now();
           if (!now.is_valid()) now = id(pcf85063_time).now();
