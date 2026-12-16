@@ -7,11 +7,3 @@ substitutions:
 
 packages:
   basis: !include embinotec-esphome-kids-screen.yaml
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-api:
-  encryption:
-    key: !secret encryption_key_kind2
