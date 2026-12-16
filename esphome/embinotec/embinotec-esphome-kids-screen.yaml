@@ -455,7 +455,7 @@ status_led:
 text_sensor:
   - platform: homeassistant
     id: cal_heute
-    entity_id: $calendar_sensor
+    entity_id: ${calendar_sensor}
     attribute: heute
     internal: true
     on_value:
@@ -464,7 +464,7 @@ text_sensor:
           args: ['x.c_str()']
   - platform: homeassistant
     id: cal_morgen
-    entity_id: $calendar_sensor
+    entity_id: ${calendar_sensor}
     attribute: morgen
     internal: true
     on_value:
@@ -473,7 +473,7 @@ text_sensor:
           args: ['x.c_str()']
   - platform: homeassistant
     id: stundenplan
-    entity_id: $timetable_sensor
+    entity_id: ${timetable_sensor}
     attribute: tabelle
     internal: true
 
