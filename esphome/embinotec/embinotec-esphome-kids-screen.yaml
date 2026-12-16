@@ -41,7 +41,7 @@ substitutions:
   firmware_version: "v0.2.9"
   page_count: "2"          ## bei weiteren Seiten erhöhen
   calendar_sensor: sensor.eink_kalender
-  timetable_sensor: sensor.eink_stundenplan
+  timetable_sensor: sensor.eink_stundenplan_kid1
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -465,6 +465,10 @@ text_sensor:
     entity_id: ${timetable_sensor}
     attribute: tabelle
     internal: true
+    on_value:
+      - logger.log:
+          format: "Stundenplan: '%s'"
+          args: ['x.c_str()']
 
 binary_sensor:
   ## BOOT/UserButton
