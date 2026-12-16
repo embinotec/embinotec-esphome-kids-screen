@@ -1,0 +1,23 @@
+## 
+- sensor:
+    - name: "Eink Stundenplan"
+      unique_id: eink_stundenplan_kid1
+      state: "{{ now().isoformat() }}"
+      attributes:
+        tabelle: >-
+          {%- set plan = state_attr('sensor.stundenplan_amelia', 'kid1') or [] -%}
+          {%- for r in plan if not r.get('break') -%}
+          {{ r.Stunde.split(' ')[0] }}|{{ r.Mo }}|{{ r.Di }}|{{ r.Mi }}|{{ r.Do }}|{{ r.Fr }}{{ '\n' if not loop.last }}
+          {%- endfor -%}
+
+    - name: "Eink Stundenplan Kid2"
+      unique_id: eink_stundenplan_kid2
+      state: "ok"
+      attributes:
+        tabelle: >-
+          {%- set plan = state_attr('sensor.stundenplan', 'kid2') or [] -%}
+          {%- for r in plan if not r.get('break') -%}
+          {{ r.Stunde.split(' ')[0] }}|{{ r.Mo }}|{{ r.Di }}|{{ r.Mi }}|{{ r.Do }}|{{ r.Fr }}{{ '\n' if not loop.last }}
+          {%- endfor -%}
+#{% set rows = state_attr('sensor.DEIN_WOCHE_SENSOR', 'rows') or [] %}
+
