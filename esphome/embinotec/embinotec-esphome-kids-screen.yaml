@@ -708,7 +708,7 @@ display:
             it.line(x, 90, x + 370, 90, BLACK);
             int y = 100;
             size_t pos = 0;
-            while (pos <= txt.size() && y < 460) {
+            while (pos <= txt.size() && y < 438) {
               size_t nl = txt.find('\n', pos);
               if (nl == std::string::npos) nl = txt.size();
               it.printf(x, y, id(font_item), BLACK, "%s", txt.substr(pos, nl - pos).c_str());
@@ -718,7 +718,7 @@ display:
           };
           draw_block(15, "Heute", id(cal_heute).state);
           draw_block(415, "Morgen", id(cal_morgen).state);
-          it.line(400, 46, 400, 470, BLACK);
+          it.line(400, 46, 400, 438, BLACK);
 
       - id: seite_stundenplan
         lambda: |-
