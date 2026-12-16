@@ -1,5 +1,5 @@
 {
-  "Amelia": [
+  "kid1": [
     {"ID": 1, "Stunde": "1. 08:00 - 08:45", "Mo": "FA", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},
     {"ID": 2, "Stunde": "2. 08:45 - 09:30", "Mo": "FA", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},
     {"ID": 3, "Stunde": "3. 09:30 - 10:15", "Mo": "Engl. M3/M4", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},
@@ -9,9 +9,8 @@
     {"break": true, "Stunde": "12:20 - 12:30", "label": "Pause"},
     {"ID": 6, "Stunde": "6. 12:30 - 13:15", "Mo": "Religion M8", "Di": "Sport", "Mi": "-", "Do": "-", "Fr": "Kunst M3/M4"}
   ]
-}
-{
-  "Jari": [
+,
+  "kid2": [
     {"ID": 1, "Stunde": "1. 08:00 - 08:45", "Mo": "FA", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},
     {"ID": 2, "Stunde": "2. 08:45 - 09:30", "Mo": "FA", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},
     {"ID": 3, "Stunde": "3. 09:30 - 10:15", "Mo": "Engl. M3/M4", "Di": "FA", "Mi": "FA", "Do": "FA", "Fr": "FA"},

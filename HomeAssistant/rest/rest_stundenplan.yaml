@@ -1,0 +1,9 @@
+- resource: http://127.0.0.1:8123/local/stundenplan/stundenplan.json
+  scan_interval: 3600
+  sensor:
+    - name: "Stundenplan"
+      unique_id: stundenplan_json
+      value_template: "OK"
+      json_attributes:
+        - kid1
+        - kid2
