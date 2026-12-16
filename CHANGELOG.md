@@ -8,6 +8,13 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.2.8](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-16
+
+### Added
+
+- Bottom bar to display, firmware\_version, page index and temperature. ([#8](https://github.com/embinotec/embinotec-esphome-tododisplay/issues/8))
+
+
 ## [0.2.7](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-15
 
 No significant changes.
