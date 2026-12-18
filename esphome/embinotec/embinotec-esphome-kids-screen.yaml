@@ -461,7 +461,7 @@ text_sensor:
           format: "cal_morgen: '%s'"
           args: ['x.c_str()']
   - platform: homeassistant
-    id: stundenplan
+    id: show_stundenplan
     entity_id: sensor.eink_stundenplan_kid1  ## ${timetable_sensor}
     attribute: tabelle
     internal: true
@@ -752,7 +752,9 @@ display:
             else if (monday_on_weekend) today = 0;
           }
 
-          std::string s = id(stundenplan).state;
+          std::string s = id(show_stundenplan).state;
+          if (s.empty())
+            it.print(15, 120, id(font_item), BLACK, "Keine Stundenplan-Daten");
           const char *days[5] = {"Mo", "Di", "Mi", "Do", "Fr"};
           const int x0 = 15, tw = 90, cw = 136, y0 = 46, hh = 36, rh = 42;
 
