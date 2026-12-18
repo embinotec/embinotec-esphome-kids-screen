@@ -1,4 +1,4 @@
-- resource: http://127.0.0.1:8123/local/stundenplan/stundenplan-amelia.json
+- resource: http://127.0.0.1:8123/local/stundenplan/stundenplan-kids.json
   scan_interval: 3600
   sensor:
     - name: "Stundenplan JSON"
