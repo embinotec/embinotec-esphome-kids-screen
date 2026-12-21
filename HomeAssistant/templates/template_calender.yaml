@@ -8,7 +8,7 @@
   action:
     - service: calendar.get_events
       target:
-        entity_id: calendar.amelia
+        entity_id: calendar.kid1
       data:
         start_date_time: "{{ today_at('00:00') }}"
         end_date_time: "{{ today_at('00:00') + timedelta(days=2) }}"
@@ -20,7 +20,7 @@
       attributes:
         heute: >
           {%- set ns = namespace(l=[]) -%}
-          {%- for e in cal['calendar.amelia'].events
+          {%- for e in cal['calendar.kid1'].events
              if as_datetime(e.start).date() == now().date() -%}
             {%- set t = as_datetime(e.start).strftime('%H:%M') if e.start|length > 10 else 'ganztägig' -%}
             {%- set ns.l = ns.l + [t ~ '  ' ~ e.summary] -%}
@@ -28,7 +28,7 @@
           {{ ns.l[:6] | join('\n') if ns.l else 'Keine Termine' }}
         morgen: >
           {%- set ns = namespace(l=[]) -%}
-          {%- for e in cal['calendar.amelia'].events
+          {%- for e in cal['calendar.kid1'].events
              if as_datetime(e.start).date() == (now() + timedelta(days=1)).date() -%}
             {%- set t = as_datetime(e.start).strftime('%H:%M') if e.start|length > 10 else 'ganztägig' -%}
             {%- set ns.l = ns.l + [t ~ '  ' ~ e.summary] -%}
