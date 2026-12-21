@@ -8,6 +8,11 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.2.12](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-21
+
+No significant changes.
+
+
 ## [0.2.11](https://github.com/embinotec/embinotec-esphome-tododisplay) - 2026-12-16
 
 No significant changes.
