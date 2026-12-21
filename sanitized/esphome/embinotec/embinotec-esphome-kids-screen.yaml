@@ -37,15 +37,16 @@
 
 ## ------ SUBSTITUTIONS -------
 substitutions:
-  display_title: "Amelia" ## Name of the kid
-  firmware_version: "v0.2.11"
+  name: "kids-screen"
+  display_title: "Kid1" ## Name of the kid
+  firmware_version: "v0.2.12"
   page_count: "2"          ## bei weiteren Seiten erhöhen
   calendar_sensor: sensor.eink_calendar_kid1
   timetable_sensor: sensor.eink_stundenplan_kid1
 
 ## ------ ESPHome HEADER -------
 esphome:
-  name: kids-screen
+  name: ${name}
   friendly_name: Kids-screen
   comment: "3.97 E-ink display zum Anzeigen des Kalenders."
   min_version: 2026.11.0
@@ -455,7 +456,7 @@ text_sensor:
           format: "cal_morgen: '%s'"
           args: ['x.c_str()']
   - platform: homeassistant
-    id: stundenplan
+    id: show_stundenplan
     entity_id: sensor.eink_stundenplan_kid1  ## ${timetable_sensor}
     attribute: tabelle
     internal: true
@@ -746,7 +747,9 @@ display:
             else if (monday_on_weekend) today = 0;
           }
 
-          std::string s = id(stundenplan).state;
+          std::string s = id(show_stundenplan).state;
+          if (s.empty())
+            it.print(15, 120, id(font_item), BLACK, "Keine Stundenplan-Daten");
           const char *days[5] = {"Mo", "Di", "Mi", "Do", "Fr"};
           const int x0 = 15, tw = 90, cw = 136, y0 = 46, hh = 36, rh = 42;
 

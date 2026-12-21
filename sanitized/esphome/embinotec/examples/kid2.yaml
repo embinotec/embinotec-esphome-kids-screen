@@ -1,9 +1,13 @@
 substitutions:
   name: kids-screen-kind2
   friendly_name: Kids-screen Kind2
-  display_title: "Name" ## name of the kid
-  calendar_sensor: sensor.eink_kalender_kind2
+  display_title: "Kind2" ## name of the kid
+  calendar_sensor: sensor.eink_calendar_kind2
   timetable_sensor: sensor.eink_stundenplan_kind2
 
 packages:
   basis: !include embinotec-esphome-kids-screen.yaml
+
+api:
+  encryption: 
+    key: "J1DOI2lEiIdBEfqZsHyJGJo89SXCUBeVVLK/Yt2Id8s="
